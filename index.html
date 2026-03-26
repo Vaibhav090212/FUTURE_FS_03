@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Grind | Local Coffee House</title>
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary: #4A3022; /* Deep Coffee Brown */
+            --secondary: #C4A484; /* Latte Beige */
+            --accent: #D35400; /* Warm Orange */
+            --light: #F9F6F0; /* Off white */
+            --dark: #2C1E16;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; padding: 20px 50px; background-color: var(--primary); color: white; position: sticky; top: 0; z-index: 100; }
+        nav h1 { font-size: 1.5rem; letter-spacing: 1px; }
+        nav ul { list-style: none; display: flex; gap: 20px; align-items: center; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; cursor: pointer; }
+        nav a:hover { color: var(--secondary); }
+        
+        /* Hero Section */
+        .hero { height: 80vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 20px; }
+        .hero h2 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 20px; max-width: 600px; }
+        .btn { padding: 12px 30px; background-color: var(--accent); color: white; border: none; border-radius: 5px; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; text-decoration: none; }
+        .btn:hover { background-color: #A04000; }
+
+        /* Menu Section */
+        .menu { padding: 60px 20px; max-width: 1000px; margin: auto; }
+        .menu h2 { text-align: center; color: var(--primary); font-size: 2.5rem; margin-bottom: 40px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .menu-item { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); }
+        .menu-item h3 { display: flex; justify-content: space-between; border-bottom: 1px dashed #ccc; padding-bottom: 10px; margin-bottom: 10px; color: var(--primary); }
+        .menu-item p { font-size: 0.9rem; color: #666; }
+
+        /* Info Section */
+        .info { background-color: var(--secondary); padding: 60px 20px; text-align: center; }
+        .info-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; max-width: 1000px; margin: auto; }
+        .info-box { flex: 1; min-width: 250px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .info-box h3 { color: var(--primary); margin-bottom: 15px; }
+
+        /* Footer */
+        footer { background-color: var(--dark); color: white; text-align: center; padding: 20px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>☕ The Daily Grind</h1>
+        <ul>
+            <li><a onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Menu</a></li>
+            <li><a onclick="document.getElementById('visit').scrollIntoView({behavior: 'smooth'})">Visit Us</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Handcrafted Coffee. Local Vibes.</h2>
+        <p>Start your morning right with our ethically sourced beans, brewed to perfection right here in the neighborhood.</p>
+        <a class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">View Our Menu</a>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2>Our Signature Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3><span>Classic Espresso</span> <span>$3.00</span></h3>
+                <p>Rich, bold, and pulled to absolute perfection. The purist's choice.</p>
+            </div>
+            <div class="menu-item">
+                <h3><span>Vanilla Bean Latte</span> <span>$4.50</span></h3>
+                <p>Smooth espresso combined with steamed milk and real Madagascar vanilla.</p>
+            </div>
+            <div class="menu-item">
+                <h3><span>The Ragnarok Roast</span> <span>$5.50</span></h3>
+                <p>An electrifying, high-caffeine cold brew guaranteed to power you through your toughest battles.</p>
+            </div>
+            <div class="menu-item">
+                <h3><span>Artisan Croissant</span> <span>$3.50</span></h3>
+                <p>Flaky, buttery pastries baked fresh every morning.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visit" class="info">
+        <div class="info-container">
+            <div class="info-box">
+                <h3>📍 Location</h3>
+                <p>123 Startup Blvd<br>Tech District<br>Open inside Maps</p>
+            </div>
+            <div class="info-box">
+                <h3>🕒 Hours</h3>
+                <p>Mon-Fri: 6:00 AM - 7:00 PM<br>Saturday: 7:00 AM - 8:00 PM<br>Sunday: 7:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 The Daily Grind. Built for Future Interns Project.</p>
+    </footer>
+
+</body>
+</html>
